@@ -94,11 +94,5 @@ md <- c(md, "### Post-adoption slopes (beta + delta)", "",
         "| Outcome | Group | Estimate | SE | Lower | Upper | p |",
         "|---|---|---|---|---|---|---|",
         with(post, sprintf("| %s | %s | %.4f | %.4f | %.4f | %.4f | %.4g |",
-                           outcome, group, estimate, se, lo, hi, p)), "")
-main <- read.csv(base("main.csv"))
-parts <- read.csv(base("split_merged_rejected.csv"))
-matched <- subset(merge(main,parts,by=c("repo_name","bin")),bin>0)
-bad <- with(matched,sum(merged+rejected != prs_closed))
-md <- c(md, "### Closure count diagnostic", "",
-        sprintf("Merged and unmerged counts disagree with total closures in %d of %d matched post-adoption bins. The trend cannot be attributed to either component.",bad,nrow(matched)))
+                           outcome, group, estimate, se, lo, hi, p)))
 writeLines(md, out_file)

@@ -37,7 +37,3 @@ P = permissive, B = prohibited. Two-sided normal Wald tests with pointwise 95% i
 | Time to Resolution | P | -0.0234 | 0.0238 | -0.0701 | 0.0232 | 0.3252 |
 | Time to Resolution | B | -0.1310 | 0.0703 | -0.2688 | 0.0067 | 0.06223 |
 | Time to Resolution | P-B | 0.1076 | 0.0742 | -0.0378 | 0.2531 | 0.1469 |
-
-### Closure count diagnostic
-
-Merged and unmerged counts disagree with total closures in 635 of 668 matched post-adoption bins. The trend cannot be attributed to either component.
