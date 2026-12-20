@@ -1,8 +1,7 @@
 #!/usr/bin/env Rscript
 # RQ2 split analysis: merged vs closed-without-merge PR counts.
 # Reads data/rq2/panels/split_merged_rejected.csv and re-runs the
-# grouped mixed-effects models (same specification as Tables IV and V)
-# on log(merged PR count) and log(rejected PR count).
+# Archived component models only. Their counts do not reconcile with total closures.
 
 suppressMessages({library(lmerTest); library(lme4)})
 

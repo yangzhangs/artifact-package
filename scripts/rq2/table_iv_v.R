@@ -1,13 +1,9 @@
-# Tables IV and V: mixed-effects interrupted time-series models of the four outcomes.
-# Run from the package root: Rscript scripts/rq2/table_iv_v.R
-#
-# Specification (Section II.B of the paper):
-#   y ~ time + intervention + time_after + stars + contributors + commits + age
-#       + (1 | repo_name)
-# estimated separately for permissive and prohibited repositories, REML = FALSE.
-# Controls are measured at the AIP adoption date; age is measured to 2026-01-01.
-# time is the bin index (-6..-1, 1..6), intervention marks post-adoption bins,
-# and time_after is the post-adoption slope (delta).
+# TOCHI Tables 4/5. Run Rscript scripts/rq2/tochi.R for all outputs.
+# ML per stance, random intercept per repository name. See data/rq2/README.md.
+# time = bin + 7, intervention = I(bin > 0), time_after = max(bin,0).
+# beta = pre slope, gamma = extrapolated level shift at bin zero,
+# delta = slope change. The post slope is beta + delta.
+# Four log1p controls: stars at adoption, prior authors, commits and age.
 
 suppressMessages({library(lme4); library(lmerTest)})
 
@@ -36,6 +32,7 @@ r2 <- function(m) {
 }
 
 res <- list()
+main_models <- full_tables <- list()
 for (i in seq_len(nrow(outcomes))) {
   for (g in c(0, 1)) {
     s <- subset(d, prohibited == g)
@@ -45,6 +42,8 @@ for (i in seq_len(nrow(outcomes))) {
     m  <- lmer(f, data = s, REML = FALSE)
     co <- summary(m)$coefficients
     fit <- r2(m)
+    main_models[[length(main_models)+1]] <- m
+    full_tables[[length(full_tables)+1]] <- data.frame(table=if(i<=2)4 else 5,outcome=outcomes$label[i],group=c("P","B")[g+1],term=rownames(co),estimate=co[,1],se=co[,2],df=co[,3],t=co[,4],p=co[,5],r2m=fit[1],r2c=fit[2],n_obs=nobs(m),n_names=length(unique(s$repo_name)),row.names=NULL)
     for (term in c('time', 'intervention', 'time_after')) {
       res[[length(res) + 1]] <- data.frame(
         table = outcomes$table[i], outcome = outcomes$label[i],
