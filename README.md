@@ -104,7 +104,7 @@ Run commands from the package root.
 
 ## RQ2: Associations with contribution dynamics
 
-1. The analysis panels in `data/rq2/panels/` are indexed by bin relative to each repository's verified adoption date. Re-deriving the dates with `scripts/rq2/detect_aip_first_date.py` requires the repository and pull-request records in a database, which is not redistributed; set `DB_HOST`, `DB_USER`, `DB_PASS`, and `DB_NAME` (or pass the matching options) before running it.
+1. The analysis panels in `data/rq2/panels/` are indexed by bin relative to each repository's verified adoption date. 
 2. Tables IV and V:
    ```bash
    Rscript scripts/rq2/table_iv_v.R
