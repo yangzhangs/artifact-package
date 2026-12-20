@@ -40,7 +40,6 @@ This package contains the data and code for the three research questions in the 
 │   │   ├── detect_aip_first_date.py   # first AIP commit per repository (requires database)
 │   │   ├── table_iv_v.R               # mixed-effects models for the four outcomes
 │   │   ├── tochi.R                    # full tables and post-adoption slopes
-│   │   ├── verify_tochi.R             # refit and check the exports
 │   │   ├── model_results.R            # generates MODEL_RESULTS.md
 │   │   ├── rdd_split_merged_rejected.R  # merged versus rejected split models
 │   │   └── plot_rdd_trends.py         # pre/post trend figures
@@ -114,9 +113,8 @@ Run commands from the package root.
 3. Full tables and post-adoption slopes:
    ```bash
    Rscript scripts/rq2/tochi.R
-   Rscript scripts/rq2/verify_tochi.R
    ```
-   The first script also runs step 2. The second refits the models and checks all 64 coefficients and 12 Wald results. See the [RQ2 data dictionary](data/rq2/README.md).
+   This script also runs step 2 and exports all 64 coefficients and 12 Wald results. See the [RQ2 data dictionary](data/rq2/README.md).
 4. Archived component models (optional):
    ```bash
    Rscript scripts/rq2/rdd_split_merged_rejected.R
